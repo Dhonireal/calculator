@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="cl.css">
+</head>
+<body>
+
+
+  <div class="calculator-container">
+    <h2>Simple Calculator</h2>
+    
+    <input type="text" id="display" disabled>
+    
+    <div class="buttons-container">
+      <button class="number-btn" onclick="appendValue('1')">1</button>
+      <button class="number-btn" onclick="appendValue('2')">2</button>
+      <button class="number-btn" onclick="appendValue('3')">3</button>
+      <button class="operator-btn" onclick="appendValue('+')">+</button>
+      
+      <button class="number-btn" onclick="appendValue('4')">4</button>
+      <button class="number-btn" onclick="appendValue('5')">5</button>
+      <button class="number-btn" onclick="appendValue('6')">6</button>
+      <button class="operator-btn" onclick="appendValue('-')">-</button>
+      
+      <button class="number-btn" onclick="appendValue('7')">7</button>
+      <button class="number-btn" onclick="appendValue('8')">8</button>
+      <button class="number-btn" onclick="appendValue('9')">9</button>
+      <button class="operator-btn" onclick="appendValue('*')">×</button>
+      
+      <button class="number-btn" onclick="appendValue('0')">0</button>
+      <button class="number-btn" onclick="appendValue('.')">.</button>
+      <button class="equals-btn" onclick="calculate()">=</button>
+      <button class="operator-btn" onclick="appendValue('/')">÷</button>
+      
+      <button class="clear-btn" onclick="clearDisplay()">C</button>
+    </div>
+  </div>
+
+  
+
+  <script>
+    let display = document.getElementById("display");
+
+    function appendValue(value) {
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = "";
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value);
+      } catch (e) {
+        display.value = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
